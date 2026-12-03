@@ -29,34 +29,43 @@ style:    UI周りの変更
 refactor: リファクタ
 ```
 
-## セットアップ・サーバー上げ
-
-Start the development server on `http://localhost:3000`:
+## 開発時セットアップ・サービス上げ
 
 ```bash
-npm install
+> npm install
+```
+
+```env
+# .env ファイルを作成
+NUXT_API_KEY="~~~~~~~~"
 ```
 
 ```bash
-npm run dev
+> npm run dev
 ```
 
-## デプロイ
+`http://localhost:3000` にて立ち上がる  
+開発時のAPI呼び出しは、ローカルにあるenvファイル内のAPIキーを参照する
 
-検討中、CDにする？
+## デプロイ・運用
+
+Cloudflare workersにて、mainの変更を検知しデプロイされる  
+シークレットにAPIキーが格納されており、リクエスト時にBFFアプリに代入される
 
 ## 参考サイト
 
-プロジェクトセットアップ  
-https://nuxt.com/docs/4.x/getting-started/installation  
-Linter・Formatter適用  
-https://zenn.dev/renatti/articles/300d64bc74280b
-静的ページ配信  
-https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/#project-configuration  
-https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/  
+- プロジェクトセットアップ
+  - https://nuxt.com/docs/4.x/getting-started/installation
+- Linter・Formatter適用
+  - https://zenn.dev/renatti/articles/300d64bc74280b
+- 静的ページ配信
+  - https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/#project-configuration
+  - https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/
+- BFF作成
+  - https://nuxt.com/docs/4.x/directory-structure/server
+  - https://nuxt.com/docs/4.x/guide/going-further/runtime-config
 
-
-ヘッドレスUI適用  
-https://nuxt.com/modules/headlessui  
-TailWind適用  
-https://tailwindcss.com/docs/installation/framework-guides/nuxt
+- ヘッドレスUI適用
+  - https://nuxt.com/modules/headlessui
+- Tailwind適用
+  - https://tailwindcss.com/docs/installation/framework-guides/nuxt
