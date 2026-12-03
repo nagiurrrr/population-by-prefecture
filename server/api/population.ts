@@ -24,7 +24,10 @@ export default defineEventHandler(async (event) => {
   }
   const path = `${apiBase}/population/composition/perYear?prefCode=${prefCode}`;
   const data: PopulationResp = await $fetch(path, {
-    headers: { "X-API-KEY": apiKey },
+    headers: {
+      "X-API-KEY": apiKey,
+      "User-Agent": "population-by-prefecture/1.0", // これが無いとBEのCloudFrontにボットとしてはじかれる
+    },
   });
   return data;
 });
