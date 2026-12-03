@@ -51,6 +51,10 @@ npm run dev
 https://nuxt.com/docs/4.x/getting-started/installation  
 Linter・Formatter適用  
 https://zenn.dev/renatti/articles/300d64bc74280b
+静的ページ配信  
+https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/#project-configuration  
+https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/  
+
 
 ヘッドレスUI適用  
 https://nuxt.com/modules/headlessui  

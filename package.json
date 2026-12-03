@@ -2,6 +2,7 @@
   "name": "population-by-prefecture",
   "type": "module",
   "private": true,
+  "packageManager": "npm@11.19.0",
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
