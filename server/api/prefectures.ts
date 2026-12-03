@@ -10,8 +10,8 @@ type PrefectureResp = {
   }[];
 };
 
-export default defineEventHandler(async () => {
-  const { apiKey, apiBase } = useRuntimeConfig();
+export default defineEventHandler(async (event) => {
+  const { apiKey, apiBase } = useRuntimeConfig(event);
 
   const path = `${apiBase}/prefectures`;
   const data: PrefectureResp = await $fetch(path, {
