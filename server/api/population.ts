@@ -14,7 +14,7 @@ type PopulationResp = {
 };
 
 export default defineEventHandler(async (event) => {
-  const { apiKey, apiBase } = useRuntimeConfig();
+  const { apiKey, apiBase } = useRuntimeConfig(event);
 
   // 47都道府県に数値1~47が振られている
   const prefCode = Number(getQuery(event).prefCode);
