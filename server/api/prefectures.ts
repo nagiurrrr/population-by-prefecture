@@ -15,7 +15,10 @@ export default defineEventHandler(async (event) => {
 
   const path = `${apiBase}/prefectures`;
   const data: PrefectureResp = await $fetch(path, {
-    headers: { "X-API-KEY": apiKey },
+    headers: {
+      "X-API-KEY": apiKey,
+      "User-Agent": "population-by-prefecture/1.0", // これが無いとBEのCloudFrontにボットとしてはじかれる
+    },
   });
   return data;
 });
