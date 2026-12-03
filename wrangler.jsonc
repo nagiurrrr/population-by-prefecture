@@ -1,6 +1,7 @@
 {
   "name": "population-by-prefecture",
   "compatibility_date": "2026-12-03",
+  "previews": {},
   "assets": {
     "directory": "./.output/public"
   }
