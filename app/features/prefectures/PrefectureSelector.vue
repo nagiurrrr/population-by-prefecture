@@ -17,17 +17,21 @@ const onToggle = (pref: Prefecture, checked: boolean) => {
 </script>
 
 <template>
-  <div class="border m-4 p-4 flex flex-wrap gap-4 bg-amber-100">
-    <span v-if="!allPrefs.length"> （県一覧を取得中） </span>
-    <template v-else>
-      <Checkbox
-        v-for="pref in allPrefs"
-        :key="pref.prefCode"
-        :model-value="selectedPrefs.some((p) => p.prefCode === pref.prefCode)"
-        @update:model-value="(checked) => onToggle(pref, checked)"
-      >
-        {{ pref.prefName }}
-      </Checkbox>
-    </template>
+  <div class="m-4 p-4 border border-gray-300 rounded-md">
+    <div class="text-lg font-semibold text-gray-600">都道府県</div>
+
+    <div class="flex flex-wrap gap-4 mt-2">
+      <span v-if="!allPrefs.length"> （県一覧を取得中） </span>
+      <template v-else>
+        <Checkbox
+          v-for="pref in allPrefs"
+          :key="pref.prefCode"
+          :model-value="selectedPrefs.some((p) => p.prefCode === pref.prefCode)"
+          @update:model-value="(checked) => onToggle(pref, checked)"
+        >
+          {{ pref.prefName }}
+        </Checkbox>
+      </template>
+    </div>
   </div>
 </template>
