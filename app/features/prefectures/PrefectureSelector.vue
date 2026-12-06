@@ -1,13 +1,13 @@
 <script setup lang="ts">
-// 県一覧
+/** 県一覧 */
 const allPrefs = ref<Prefecture[]>([]);
-// チェックボックスで選択した県
+/** チェックボックスで選択した県 */
 const selectedPrefs = defineModel<Prefecture[]>({ default: () => [] });
 
 // インスタンス生成時に県一覧を取得
 allPrefs.value = (await $fetch("/api/prefectures")).result;
 
-// チェックボックス押下時処理
+/** チェックボックス押下時処理 */
 const onToggle = (pref: Prefecture, checked: boolean) => {
   const filtered = selectedPrefs.value.filter((p) => p.prefCode !== pref.prefCode); // 重複検査したくないため、先に除去処理を実施
   selectedPrefs.value = checked ? [...filtered, pref] : filtered;
