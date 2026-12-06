@@ -1,12 +1,11 @@
 ## 概要
 
-都道府県別の総人口推移グラフを表示するSPA  
+都道府県別の人口推移グラフ（総人口・年少人口・生産年齢人口・老年人口）を表示するSPA  
 動くものはこちらから -> https://population-by-prefecture.nagiurrrr.workers.dev/
 
 ## 利用ツール・環境等
 
-ページ配布: Cloudflare pages  
-BFF: Cloudflare workers
+ページ配布・BFF: Cloudflare Workers
 
 アプリフレームワーク: Nuxt4系  
 言語: TypeScript  
@@ -22,17 +21,19 @@ UnitTest: Vitest
 
 ```
 app
+├ app.vue                        // 選択した県・表示モードを持ち、featuresに渡す
 ├ features
-| ├ prefecture
-| | ├ PrefectureSelector.vue
-| | └ useHogeHoge.ts           // composablesもfeatures下に格納
-| └ population                 // 実運用の規模では prefecture に内包してもよさそう
-|   ├ ~~~~~~~.vue
-|   └ useHugaHuga.ts
-└ components
-  └ ui                         // 使いまわしの効く components、大きいパーツが出てきたらlayoutsのようにフォルダ分けしてもよさそう
-    ├ Button.vue
-    └ Checkbox.vue
+| ├ prefectures
+| | └ PrefectureSelector.vue
+| └ population                   // 実運用の規模では prefectures に内包してもよさそう
+|   ├ PopulationGraph.vue
+|   └ PopulationModeSelector.vue
+├ components
+| └ ui                           // 使いまわしの効く見た目だけのパーツ、大きいパーツが出てきたらlayoutsのようにフォルダ分けしてもよさそう
+|   ├ Checkbox.vue
+|   └ Spinner.vue
+└ utils
+  └ api.ts                       // $fetchのラッパー、ローディング・エラー処理
 ```
 
 ui は featuresを呼んではいけない
@@ -50,7 +51,7 @@ style:    UI周りの変更
 refactor: リファクタ
 ```
 
-## 開発時セットアップ・サービス上げ
+## 開発時セットアップ・サービス上げ・テスト
 
 ```bash
 > npm install
@@ -65,13 +66,18 @@ NUXT_API_KEY="~~~~~~~~"
 > npm run dev
 ```
 
+```bash
+> npm test
+```
+
 `http://localhost:3000` にて立ち上がる  
 開発時のAPI呼び出しは、ローカルにあるenvファイル内のAPIキーを参照する
 
 ## デプロイ・運用
 
 Cloudflare workersにて、mainの変更を検知しデプロイされる  
-シークレットにAPIキーが格納されており、リクエスト時にBFFアプリに代入される
+シークレットにAPIキーが格納されており、リクエスト時にBFFアプリに代入される  
+また、デプロイ・ビルド時にはlintチェック・Unitテストが走り、失敗した場合はデプロイされない
 
 ## 参考サイト
 
