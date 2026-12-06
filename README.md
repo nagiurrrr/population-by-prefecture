@@ -99,3 +99,6 @@ Cloudflare workersにて、mainの変更を検知しデプロイされる
   - https://www.chartjs.org/docs/latest/getting-started/integration.html#bundlers-webpack-rollup-etc
   - https://www.chartjs.org/docs/latest/configuration/responsive.html
   - https://www.chartjs.org/docs/latest/general/colors.html#advanced-color-palettes
+- セグメントボタン
+  - https://reka-ui.com/docs/components/toggle-group
+  - https://www.tailframes.com/components/segmented-control
