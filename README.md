@@ -106,3 +106,8 @@ Cloudflare workersにて、mainの変更を検知しデプロイされる
   - https://qiita.com/P-man_Brown/items/649ca4cc5c6676c1af1a
 - fetchのラッパー
   - https://github.com/unjs/ofetch#%EF%B8%8F-interceptors
+- テスト
+  - https://nuxt.com/docs/4.x/getting-started/testing
+  - https://vitest.dev/api/expect.html
+  - https://vitest.dev/api/vi.html#vi-waitfor
+  - https://test-utils.vuejs.org/guide/advanced/stubs-shallow-mount
