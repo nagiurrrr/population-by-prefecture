@@ -8,7 +8,7 @@ const isLoading = useApiLoading();
 </script>
 
 <template>
-  <h1>都道府県別の総人口推移グラフ</h1>
+  <div class="text-xl font-bold m-4 flex justify-center">都道府県別の人口推移グラフ</div>
 
   <!-- すべての都道府県のチェックボックス群 -->
   <PrefectureSelector v-model="selectedPrefs" />
