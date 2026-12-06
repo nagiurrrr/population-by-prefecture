@@ -89,9 +89,13 @@ Cloudflare workersにて、mainの変更を検知しデプロイされる
   - https://vueschool.io/articles/vuejs-tutorials/how-to-structure-a-large-scale-vue-js-application/
 - 自動インポート
   - https://zenn.dev/comm_vue_nuxt/articles/nuxt-auto-imports-use-by-products
-
 - ヘッドレスUI適用
   - https://reka-ui.com/docs/components/checkbox
 - Tailwind適用
   - https://tailwindcss.com/docs/installation/framework-guides/nuxt
   - https://tailwindcss.com/docs/flex
+- グラフツール適用
+  - https://vue-chartjs.org/guide/
+  - https://www.chartjs.org/docs/latest/getting-started/integration.html#bundlers-webpack-rollup-etc
+  - https://www.chartjs.org/docs/latest/configuration/responsive.html
+  - https://www.chartjs.org/docs/latest/general/colors.html#advanced-color-palettes
