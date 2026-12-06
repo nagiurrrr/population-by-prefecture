@@ -1,7 +1,7 @@
 ## 概要
 
 都道府県別の総人口推移グラフを表示するSPA  
-アクセンチュア社の転職時課題
+動くものはこちらから -> https://population-by-prefecture.nagiurrrr.workers.dev/
 
 ## 利用ツール・環境等
 
@@ -11,7 +11,7 @@ BFF: Cloudflare workers
 アプリフレームワーク: Nuxt4系  
 言語: TypeScript  
 UI: reka-ui・Tailwind  
-グラフ表示: ～～～～  
+グラフ表示: vue-chartjs  
 Linter: ESLint  
 Formatter: Prettier  
 UnitTest: Vitest
@@ -57,7 +57,7 @@ refactor: リファクタ
 ```
 
 ```env
-# .env ファイルを作成
+# .env ファイルを作成、これはリポジトリに上げないローカルファイル
 NUXT_API_KEY="~~~~~~~~"
 ```
 
