@@ -7,4 +7,7 @@ export default defineNuxtConfig({
     apiKey: "",
     apiBase: "https://frontend-engineer-codecheck-api.mirai.yumemi.io/api/v1",
   },
+
+  ssr: false,
+
 });
