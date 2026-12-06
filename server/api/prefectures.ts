@@ -4,10 +4,7 @@
 
 type PrefectureResp = {
   message: string | null;
-  result: {
-    prefCode: number;
-    prefName: string;
-  }[];
+  result: Prefecture[];
 };
 
 export default defineEventHandler(async (event) => {

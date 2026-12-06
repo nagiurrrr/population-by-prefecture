@@ -10,11 +10,32 @@ BFF: Cloudflare workers
 
 アプリフレームワーク: Nuxt4系  
 言語: TypeScript  
-UI: nuxt-headlessui・Tailwind  
+UI: reka-ui・Tailwind  
 グラフ表示: ～～～～  
 Linter: ESLint  
 Formatter: Prettier  
 UnitTest: Vitest
+
+## アーキテクチャ
+
+規模が小さいためもっともシンプルな feature-based な構成にする
+
+```
+app
+├ features
+| ├ prefecture
+| | ├ PrefectureSelector.vue
+| | └ useHogeHoge.ts           // composablesもfeatures下に格納
+| └ population                 // 実運用の規模では prefecture に内包してもよさそう
+|   ├ ~~~~~~~.vue
+|   └ useHugaHuga.ts
+└ components
+  └ ui                         // 使いまわしの効く components、大きいパーツが出てきたらlayoutsのようにフォルダ分けしてもよさそう
+    ├ Button.vue
+    └ Checkbox.vue
+```
+
+ui は featuresを呼んではいけない
 
 ## コミットルール
 
@@ -64,8 +85,13 @@ Cloudflare workersにて、mainの変更を検知しデプロイされる
 - BFF作成
   - https://nuxt.com/docs/4.x/directory-structure/server
   - https://nuxt.com/docs/4.x/guide/going-further/runtime-config
+- アーキテクチャ
+  - https://vueschool.io/articles/vuejs-tutorials/how-to-structure-a-large-scale-vue-js-application/
+- 自動インポート
+  - https://zenn.dev/comm_vue_nuxt/articles/nuxt-auto-imports-use-by-products
 
 - ヘッドレスUI適用
-  - https://nuxt.com/modules/headlessui
+  - https://reka-ui.com/docs/components/checkbox
 - Tailwind適用
   - https://tailwindcss.com/docs/installation/framework-guides/nuxt
+  - https://tailwindcss.com/docs/flex
