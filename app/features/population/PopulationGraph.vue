@@ -24,6 +24,7 @@ const graphOptions = {
 
 const props = defineProps<{
   selectedPrefs: Prefecture[];
+  mode: PopulationMode;
 }>();
 
 /** 選択された県の人口データを保持する、prefCodeがキーのオブジェクト */
@@ -44,7 +45,8 @@ watch(
     );
     // 格納
     results.forEach(({ key, data }) => {
-      if (!data.result.data.some((d) => d.label === "総人口")) {
+      const isValid = POPULATION_MODES.every((m) => data.result.data.some((d) => d.label === m));
+      if (!isValid) {
         showError({ statusMessage: "人口データの形式が不正" });
         return;
       }
@@ -56,10 +58,10 @@ watch(
 /** 選択された県とAPI取得したデータから、グラフ用のデータに変換 */
 const graphData = computed(() => {
   const loaded = props.selectedPrefs.filter((p) => populationData.value[p.prefCode]);
-  // prefCodeから総人口のデータを取得する関数、boundaryYearまでのデータで切る
+  // prefCodeから"表示mode"のデータを取得する関数、boundaryYearまでのデータで切る
   const getTotalPopulation = (prefCode: number) => {
     const { boundaryYear, data } = populationData.value[prefCode]!;
-    return data.find((d) => d.label === "総人口")!.data.filter((d) => d.year <= boundaryYear); // watchの格納時に値チェックを実施しているため「!」
+    return data.find((d) => d.label === props.mode)!.data.filter((d) => d.year <= boundaryYear); // watchの格納時に値チェックを実施しているため「!」
   };
   const yearLabels = loaded[0] ? getTotalPopulation(loaded[0].prefCode).map((d) => d.year) : [];
 
