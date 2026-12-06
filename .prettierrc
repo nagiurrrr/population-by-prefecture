@@ -4,5 +4,6 @@
       "files": "*.jsonc",
       "options": { "parser": "json" }
     }
-  ]
+  ],
+  "printWidth": 120
 }
