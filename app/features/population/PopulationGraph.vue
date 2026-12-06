@@ -40,7 +40,7 @@ watch(
     const results = await Promise.all(
       missing.map(async ({ prefCode }) => ({
         key: prefCode,
-        data: await $fetch("/api/population", { query: { prefCode } }),
+        data: await api("/api/population", { query: { prefCode } }),
       })),
     );
     // 格納

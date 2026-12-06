@@ -102,3 +102,7 @@ Cloudflare workersにて、mainの変更を検知しデプロイされる
 - セグメントボタン
   - https://reka-ui.com/docs/components/toggle-group
   - https://www.tailframes.com/components/segmented-control
+- スピナー
+  - https://qiita.com/P-man_Brown/items/649ca4cc5c6676c1af1a
+- fetchのラッパー
+  - https://github.com/unjs/ofetch#%EF%B8%8F-interceptors
